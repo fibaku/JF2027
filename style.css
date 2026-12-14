@@ -449,3 +449,26 @@ button:disabled {
     transition: none !important;
   }
 }
+
+/* ========================================
+   画像出力用
+======================================== */
+
+.export-list {
+  background: #fffafd;
+  color: #665d68;
+  padding: 24px;
+  margin-top: 20px;
+  border-radius: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.export-list h2 {
+  color: #8b789e;
+  margin-bottom: 16px;
+}
+
+#friend-shopping-list-container {
+  margin-top: 20px;
+}
