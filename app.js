@@ -396,9 +396,18 @@ function updateCartQuantity(itemId, quantity) {
 // ========================================
 
 // カートを表示
+
 function renderCart() {
   const cartArea = document.getElementById("cartList");
   if (!cartArea) return;
+
+  const totalElement = document.getElementById("cartTotal");
+
+  const total = calculateTotal(appData.cart);
+
+  if (totalElement) {
+    totalElement.textContent = yen(total);
+  }
 
   if (appData.cart.length === 0) {
     cartArea.innerHTML = "<p>商品はまだ登録されていません</p>";
@@ -410,18 +419,20 @@ function renderCart() {
       <div>
         <strong>${escapeHTML(item.name)}</strong>
         <p>${escapeHTML(item.character || "指定なし")}</p>
-        <p>${formatPrice(item.price)} × ${item.quantity}</p>
+        <p>${yen(item.price)} × ${item.quantity}</p>
+        <p>小計：${yen(item.price * item.quantity)}</p>
       </div>
 
       <div>
-        <button onclick="updateCartQuantity('${item.id}', ${item.quantity - 1})">－</button>
+        <button onclick="updateCartQuantity('${escapeHTML(item.id)}', ${item.quantity - 1})">－</button>
         <span>${item.quantity}</span>
-        <button onclick="updateCartQuantity('${item.id}', ${item.quantity + 1})">＋</button>
-        <button onclick="removeFromCart('${item.id}')">削除</button>
+        <button onclick="updateCartQuantity('${escapeHTML(item.id)}', ${item.quantity + 1})">＋</button>
+        <button onclick="removeFromCart('${escapeHTML(item.id)}')">削除</button>
       </div>
     </div>
   `).join("");
 }
+
 
 // HTML表示用の文字列処理
 function escapeHTML(value) {
