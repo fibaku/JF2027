@@ -748,6 +748,51 @@ const CHARACTERS = [
     PRODUCTS.flatMap(product => product.characters || [])
   )
 ].sort();
+
+// ========================================
+// 特典設定
+// ========================================
+
+const BENEFIT_SETTINGS = {
+  "charaani-onsite": {
+    mode: "threshold",
+    threshold: 2000
+  },
+  "charaani-online": {
+    mode: "threshold",
+    threshold: 2000
+  },
+
+  "medicos-onsite": {
+    mode: "fixed",
+    count: 1
+  },
+  "medicos-online": {
+    mode: "threshold",
+    threshold: 2000
+  },
+
+  "thechara-onsite": {
+    mode: "threshold",
+    threshold: 2000
+  },
+  "thechara-online": {
+    mode: "minimum",
+    threshold: 2000,
+    count: 1
+  },
+
+  "chugai-onsite": {
+    mode: "threshold",
+    threshold: 2000
+  },
+  "chugai-online": {
+    mode: "threshold",
+    threshold: 2000
+  }
+};
+
+window.BENEFIT_SETTINGS = BENEFIT_SETTINGS;
 // 他のJavaScriptファイルから使えるようにする
 window.PRODUCTS = PRODUCTS;
 window.COMPANIES = COMPANIES;
