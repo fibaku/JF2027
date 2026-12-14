@@ -53,6 +53,32 @@ function isFavorite(character) {
   return appData.favorites.includes(character);
 }
 
+
+// ========================================
+// 購入方法の切り替え
+// ========================================
+
+function changeMode(mode) {
+  if (!["onsite", "online"].includes(mode)) {
+    return;
+  }
+
+  filterOptions.mode = mode;
+  appData.selectedMode = mode;
+
+  saveData(appData);
+
+  // 選択中のボタンを表示
+  document.querySelectorAll(".purchase-type-card").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.type === mode
+    );
+  });
+
+  renderApp();
+}
+
 // ========================================
 // 商品の絞り込み
 // ========================================
