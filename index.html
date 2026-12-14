@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#EAEFF8">
+  <meta name="description" content="ジャンプフェスタ2027 買い物リスト">
+
+  <title>JF2027 My Shopping List</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- ヘッダー -->
+    <header class="app-header">
+
+      <p class="header-label">JUMP FESTA 2027</p>
+
+      <h1>My Shopping List</h1>
+
+      <div class="header-notice">
+        <p>※一部AIを使用して作成しております。</p>
+        <p>※情報が間違えている場合がございます。</p>
+      </div>
+
+      <p class="header-description">
+        購入計画・予算・特典・代行管理
+      </p>
+
+    </header>
+
+    <!-- 総合管理 -->
+    <main>
+
+      <section id="dashboard" class="section">
+
+        <h2>総合管理</h2>
+
+        <div class="summary-grid">
+
+          <div class="summary-card">
+            <span>購入予定金額</span>
+            <strong id="totalAmount">0円</strong>
+          </div>
+
+          <div class="summary-card">
+            <span>残り予算</span>
+            <strong id="remainingBudget">未設定</strong>
+          </div>
+
+          <div class="summary-card">
+            <span>購入予定商品</span>
+            <strong id="totalItems">0点</strong>
+          </div>
+
+          <div class="summary-card">
+            <span>獲得予定特典</span>
+            <strong id="totalBenefits">0枚</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- 購入方法 -->
+      <section class="section">
+
+        <h2>購入方法</h2>
+
+        <div class="purchase-type-grid">
+
+          <button class="purchase-type-card"
+                  data-type="onsite">
+            <span class="card-title">現地購入</span>
+            <span class="card-description">
+              会場で購入する商品
+            </span>
+          </button>
+
+          <button class="purchase-type-card"
+                  data-type="online">
+            <span class="card-title">通販購入</span>
+            <span class="card-description">
+              通販で購入する商品
+            </span>
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- 商品一覧 -->
+      <section id="products" class="section">
+
+        <h2>商品一覧</h2>
+
+        <div class="filter-area">
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="商品名・キャラクター名で検索"
+          >
+
+          <select id="companyFilter">
+            <option value="">すべての企業</option>
+          </select>
+
+          <select id="characterFilter">
+            <option value="">すべてのキャラクター</option>
+          </select>
+
+          <select id="priorityFilter">
+            <option value="">すべての優先順位</option>
+            <option value="high">必須</option>
+            <option value="medium">高</option>
+            <option value="low">中</option>
+          </select>
+
+          <select id="sortOrder">
+            <option value="default">通常順</option>
+            <option value="priority">優先順位順</option>
+            <option value="company">企業順</option>
+            <option value="price">価格順</option>
+          </select>
+
+        </div>
+
+        <div id="productList" class="product-list">
+          <!-- 商品データをJavaScriptで表示 -->
+        </div>
+
+      </section>
+
+      <!-- 友人代行 -->
+      <section id="friends" class="section">
+        <h2>友人代行管理</h2>
+        <div id="friendList"></div>
+      </section>
+
+      <!-- 企業別・特典 -->
+      <section id="benefits" class="section">
+        <h2>企業別・特典管理</h2>
+        <div id="benefitList"></div>
+      </section>
+
+      <!-- 予算管理 -->
+      <section id="budget" class="section">
+        <h2>予算管理</h2>
+        <input
+          type="number"
+          id="budgetInput"
+          placeholder="予算を入力"
+          min="0"
+        >
+      </section>
+
+      <!-- 画像出力 -->
+      <section id="export" class="section">
+        <h2>画像出力</h2>
+        <div id="exportArea">
+          <button id="exportAll">全体リストを画像保存</button>
+          <button id="exportSelf">自分用を画像保存</button>
+          <button id="exportFriends">友人別を画像保存</button>
+        </div>
+      </section>
+
+      <!-- 設定 -->
+      <section id="settings" class="section">
+        <h2>設定・バックアップ</h2>
+
+        <button id="backupButton">
+          データをバックアップ
+        </button>
+
+        <button id="restoreButton">
+          データを復元
+        </button>
+
+        <input
+          type="file"
+          id="restoreFile"
+          accept=".json,application/json"
+          hidden
+        >
+
+      </section>
+
+    </main>
+
+    <!-- 下部ナビゲーション -->
+    <nav class="bottom-navigation">
+
+      <button data-target="dashboard">
+        ホーム
+      </button>
+
+      <button data-target="products">
+        商品一覧
+      </button>
+
+      <button data-target="friends">
+        代行
+      </button>
+
+      <button data-target="benefits">
+        特典
+      </button>
+
+      <button data-target="settings">
+        設定
+      </button>
+
+    </nav>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/image-export.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
