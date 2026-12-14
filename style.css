@@ -1,0 +1,451 @@
+
+/* =================================
+   JUMP FESTA 2027
+   My Shopping List
+   Pastel Design
+================================= */
+
+:root {
+  --main: #eaeff8;
+  --blue: #829bbd;
+  --blue-dark: #536b8c;
+  --lavender: #eee9f5;
+  --beige: #f5eee5;
+  --pink: #f4e8eb;
+  --white: #ffffff;
+  --background: #f8f9fc;
+  --text: #48566b;
+  --subtext: #8993a3;
+  --border: #e7eaf0;
+  --success: #7eaa98;
+  --danger: #c98791;
+  --radius: 14px;
+  --shadow: 0 3px 12px rgba(70, 85, 110, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+/* ヘッダー */
+
+.app-header {
+  background: linear-gradient(
+    135deg,
+    #e7edf8,
+    #eee9f5,
+    #f5eee5
+  );
+  padding: 35px 22px 30px;
+  border-radius: 0 0 24px 24px;
+}
+
+.header-label {
+  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 5px;
+}
+
+.app-header h1 {
+  color: #394d6b;
+  font-size: clamp(25px, 6vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.header-notice {
+  margin-top: 7px;
+}
+
+.header-notice p {
+  color: #8793a5;
+  font-size: 10px;
+  margin: 1px 0;
+}
+
+.header-description {
+  color: #687b96;
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+/* セクション */
+
+.section {
+  padding: 22px 16px 5px;
+  scroll-margin-top: 15px;
+}
+
+.section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #526783;
+  margin: 0 0 14px;
+}
+
+/* 総合管理 */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.summary-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow);
+}
+
+.summary-card span {
+  display: block;
+  font-size: 11px;
+  color: var(--subtext);
+  margin-bottom: 6px;
+}
+
+.summary-card strong {
+  font-size: 20px;
+  color: var(--blue-dark);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 購入方法 */
+
+.purchase-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.purchase-type-card {
+  border: none;
+  border-radius: var(--radius);
+  padding: 20px 12px;
+  text-align: left;
+  background: var(--main);
+  color: var(--blue-dark);
+  transition: 0.2s;
+}
+
+.purchase-type-card:nth-child(2) {
+  background: var(--lavender);
+  color: #76678d;
+}
+
+.purchase-type-card:active {
+  transform: scale(0.97);
+}
+
+.card-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.card-description {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+  opacity: 0.8;
+}
+
+/* フィルター */
+
+.filter-area {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(130, 155, 189, 0.12);
+}
+
+input::placeholder {
+  color: #b2bac5;
+}
+
+/* 商品一覧 */
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow);
+}
+
+.product-card h3 {
+  font-size: 14px;
+  margin: 0 0 7px;
+  color: var(--text);
+}
+
+.product-company {
+  font-size: 11px;
+  color: var(--subtext);
+  margin-bottom: 5px;
+}
+
+.product-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+.product-character {
+  font-size: 12px;
+  color: var(--subtext);
+  margin: 5px 0;
+}
+
+.product-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* ボタン */
+
+button {
+  border-radius: 10px;
+}
+
+#exportArea button,
+#backupButton,
+#restoreButton {
+  width: 100%;
+  border: none;
+  padding: 13px;
+  margin-bottom: 9px;
+  background: var(--main);
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+
+.primary-button {
+  background: var(--blue) !important;
+  color: white !important;
+  border: none;
+  padding: 10px 16px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 購入状況 */
+
+.status-badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.status-unpurchased {
+  background: #edf0f5;
+  color: #718096;
+}
+
+.status-purchased {
+  background: #e5f1eb;
+  color: #628d78;
+}
+
+.status-soldout {
+  background: var(--pink);
+  color: #b47d89;
+}
+
+/* 優先順位 */
+
+.priority-high {
+  color: #bd7f8c;
+}
+
+.priority-medium {
+  color: #b39465;
+}
+
+.priority-low {
+  color: #829bbd;
+}
+
+/* 代行・特典 */
+
+#friendList,
+#benefitList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.friend-card,
+.benefit-card {
+  background: var(--white);
+  padding: 15px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* 予算 */
+
+#budgetInput {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 画像出力 */
+
+#exportArea {
+  background: var(--white);
+  padding: 15px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* ナビゲーション */
+
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--border);
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.bottom-navigation button {
+  border: none;
+  background: transparent;
+  color: var(--subtext);
+  font-size: 11px;
+  padding: 8px 5px;
+  flex: 1;
+}
+
+.bottom-navigation button.active {
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+/* PC表示 */
+
+@media (min-width: 600px) {
+
+  .app-container {
+    padding-bottom: 30px;
+  }
+
+  .section {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .filter-area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bottom-navigation {
+    border-radius: 14px 14px 0 0;
+  }
+
+}
+
+/* 動きを減らす設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
