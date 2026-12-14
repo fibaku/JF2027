@@ -763,9 +763,3 @@ function initializeApp() {
 
   renderShoppingApp();
 }
-
-// ページ読み込み完了後に起動
-document.addEventListener(
-  "DOMContentLoaded",
-  initializeApp
-);
