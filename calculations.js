@@ -103,3 +103,21 @@ function compareBenefits(beforeCart, afterCart, settings = {}) {
 
   return result;
 }
+
+// 自分の購入金額
+function calculateMyTotal(cart) {
+  return cart
+    .filter(item => !item.friendName)
+    .reduce((total, item) => {
+      return total + item.price * item.quantity;
+    }, 0);
+}
+
+// 友人の購入金額
+function calculateFriendTotal(cart, friendName) {
+  return cart
+    .filter(item => item.friendName === friendName)
+    .reduce((total, item) => {
+      return total + item.price * item.quantity;
+    }, 0);
+}
