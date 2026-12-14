@@ -55,8 +55,10 @@ function calculateCompanyTotal(cart, company) {
 }
 
 // 特典の獲得予定数
-function calculateBenefits(cart, benefitSettings = {}) {
+function calculateBenefits(cart, benefitSettings = BENEFIT_SETTINGS) {
   const benefits = {};
+
+  const transactions = {};
 
   cart.forEach(item => {
     const product = PRODUCTS.find(
@@ -65,23 +67,48 @@ function calculateBenefits(cart, benefitSettings = {}) {
 
     if (!product || !product.benefitId) return;
 
-    const setting = benefitSettings[product.benefitId];
+    const mode = item.purchaseMode || "onsite";
+
+    const benefitId = product.benefitId;
+
+    const setting = benefitSettings[benefitId];
 
     if (!setting) return;
 
-    const total = product.price * (item.quantity || 0);
+    const key = benefitId + "-" + mode;
 
-    const count = Math.floor(
-      total / setting.threshold
-    );
+    if (!transactions[key]) {
+      transactions[key] = {
+        setting,
+        total: 0
+      };
+    }
 
-    benefits[product.benefitId] =
-      (benefits[product.benefitId] || 0) + count;
+    transactions[key].total +=
+      product.price * item.quantity;
+  });
+
+  Object.entries(transactions).forEach(([key, data]) => {
+    const { setting, total } = data;
+
+    if (setting.mode === "threshold") {
+      benefits[key] = Math.floor(
+        total / setting.threshold
+      );
+    }
+
+    if (setting.mode === "minimum") {
+      benefits[key] =
+        total >= setting.threshold ? setting.count : 0;
+    }
+
+    if (setting.mode === "fixed") {
+      benefits[key] = setting.count;
+    }
   });
 
   return benefits;
 }
-
 // 商品追加前後の特典数を比較
 function compareBenefits(beforeCart, afterCart, settings = {}) {
   const before = calculateBenefits(beforeCart, settings);
