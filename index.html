@@ -181,15 +181,43 @@
         >
       </section>
 
-      <!-- 画像出力 -->
-      <section id="export" class="section">
-        <h2>画像出力</h2>
-        <div id="exportArea">
-          <button id="exportAll">全体リストを画像保存</button>
-          <button id="exportSelf">自分用を画像保存</button>
-          <button id="exportFriends">友人別を画像保存</button>
-        </div>
-      </section>
+<!-- 画像出力 -->
+<section id="export" class="section">
+
+  <h2>画像出力</h2>
+
+  <div id="exportArea">
+
+    <button id="exportAll">
+      全体リストを画像保存
+    </button>
+
+    <button id="exportSelf">
+      自分用を画像保存
+    </button>
+
+    <button id="exportFriends">
+      友人別を画像保存
+    </button>
+
+  </div>
+
+  <!-- 全体リスト画像用 -->
+  <div id="all-shopping-list" class="export-list">
+    <h2>JF2027 全体買い物リスト</h2>
+    <div id="allExportContent"></div>
+  </div>
+
+  <!-- 自分用画像 -->
+  <div id="my-shopping-list" class="export-list">
+    <h2>JF2027 自分用買い物リスト</h2>
+    <div id="myExportContent"></div>
+  </div>
+
+  <!-- 友人用画像 -->
+  <div id="friend-shopping-list-container"></div>
+
+</section>
 
       <!-- 設定 -->
       <section id="settings" class="section">
